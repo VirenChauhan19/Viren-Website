@@ -55,6 +55,7 @@ function RecentTable({ rows }) {
                 {r.country_code && <span className="va-flag" aria-hidden="true">{flagEmoji(r.country_code)}</span>}
                 {r.city ? `${r.city}, ` : ''}{r.country || 'Unknown location'}
                 {r.is_new_visitor && <em className="va-new">new</em>}
+                <span className="va-visitor-ip">IP {r.ip_address || 'Unavailable'}</span>
               </span>
               <span className="va-td va-td-page" role="cell">{r.path}</span>
               <span className="va-td va-td-ref" role="cell">{r.referrer || 'N/A'}</span>

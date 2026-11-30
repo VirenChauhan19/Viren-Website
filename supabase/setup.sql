@@ -1,7 +1,8 @@
 -- ============================================================
 -- Visitor analytics for virenchauhan.com
 --
--- Run this ONCE in your Supabase project:
+-- Run this in your Supabase project for a new setup or to
+-- enable IP collection on an existing page_views table:
 --   Dashboard -> SQL Editor -> New query -> paste this file -> Run
 --
 -- What it creates:
@@ -10,11 +11,13 @@
 --     views and only YOUR logged-in account can read them
 -- ============================================================
 
+begin;
+
 create table if not exists public.page_views (
   id             bigint generated always as identity primary key,
   created_at     timestamptz not null default now(),
 
-  -- anonymous ids generated in the browser (no raw IPs are stored)
+  -- Anonymous IDs generated in the browser.
   visitor_id     text not null,
   session_id     text not null,
   is_new_visitor boolean not null default false,
@@ -38,6 +41,37 @@ create table if not exists public.page_views (
 
   user_agent     text
 );
+
+alter table public.page_views add column if not exists ip_address inet;
+
+-- Supabase's hosted Data API sets CF-Connecting-IP at its Cloudflare edge.
+-- Capture it at insert time so the browser cannot set the stored address.
+create or replace function public.capture_page_view_ip()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  request_ip text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'cf-connecting-ip';
+begin
+  new.ip_address := null;
+  if request_ip is not null and strpos(request_ip, '/') = 0 then
+    begin
+      new.ip_address := request_ip::inet;
+    exception when invalid_text_representation then
+      new.ip_address := null;
+    end;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function public.capture_page_view_ip() from public, anon, authenticated;
+
+drop trigger if exists capture_page_view_ip on public.page_views;
+create trigger capture_page_view_ip
+  before insert on public.page_views
+  for each row execute function public.capture_page_view_ip();
 
 alter table public.page_views enable row level security;
 
@@ -87,3 +121,5 @@ create index if not exists page_views_created_at_idx
 -- Now a leak takes two independent mistakes instead of one.
 revoke all on public.page_views from anon;
 grant insert on public.page_views to anon;
+
+commit;

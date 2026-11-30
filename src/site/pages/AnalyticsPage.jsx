@@ -8,6 +8,7 @@ import Dashboard, { RANGES } from '../../analytics/Dashboard.jsx'
 import '../../analytics/analytics.css'
 
 const DAY = 86400000
+const EMPTY_DATA = { rows: [], prevRows: null }
 
 let sbPromise = null
 function getSupabase() {
@@ -87,7 +88,7 @@ export default function AnalyticsPage() {
   const configured = isConfigured()
   const [session, setSession] = useState(undefined) // undefined = still checking
   const [rangeKey, setRangeKey] = useState('30')
-  const [data, setData] = useState({ rows: [], prevRows: null })
+  const [data, setData] = useState(EMPTY_DATA)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [optout, setOptout] = useState(() => {
@@ -95,6 +96,9 @@ export default function AnalyticsPage() {
   })
 
   const range = RANGES.find((r) => r.key === rangeKey)
+  const userId = session?.user.id
+  const accessToken = session?.access_token
+  const visibleData = data.userId === userId ? data : EMPTY_DATA
 
   // Session bootstrap + keep the nav's owner-tab in sync.
   useEffect(() => {
@@ -112,6 +116,7 @@ export default function AnalyticsPage() {
   }, [configured])
 
   const load = useCallback(async () => {
+    if (!userId || !accessToken) return
     setLoading(true)
     setError(null)
     try {
@@ -132,7 +137,11 @@ export default function AnalyticsPage() {
       const sinceIso = sinceMs != null ? new Date(sinceMs).toISOString() : null
       let all = []
       for (let from = 0; from < 10000; from += 1000) {
-        let q = sb.from('page_views').select('*').order('created_at', { ascending: false }).range(from, from + 999)
+        let q = sb.from('page_views')
+          .select('*')
+          .setHeader('Authorization', `Bearer ${accessToken}`)
+          .order('created_at', { ascending: false })
+          .range(from, from + 999)
         if (sinceIso) q = q.gte('created_at', sinceIso)
         const { data: chunk, error: err } = await q
         if (err) throw err
@@ -143,9 +152,9 @@ export default function AnalyticsPage() {
         const rows = []
         const prevRows = []
         for (const r of all) (new Date(r.created_at).getTime() >= splitAt ? rows : prevRows).push(r)
-        setData({ rows, prevRows })
+        setData({ userId, rows, prevRows })
       } else {
-        setData({ rows: all, prevRows: null })
+        setData({ userId, rows: all, prevRows: null })
       }
     } catch (e) {
       const msg = e.message || String(e)
@@ -155,7 +164,7 @@ export default function AnalyticsPage() {
     } finally {
       setLoading(false)
     }
-  }, [range.days])
+  }, [range.days, userId, accessToken])
 
   const active = configured && Boolean(session)
 
@@ -229,7 +238,7 @@ export default function AnalyticsPage() {
 
             {error && <p className="va-error va-error-wide" role="alert">Couldn&apos;t load data: {error}</p>}
 
-            <Dashboard rows={data.rows} prevRows={data.prevRows} days={range.days} loading={loading} />
+            <Dashboard rows={visibleData.rows} prevRows={visibleData.prevRows} days={range.days} loading={loading} />
           </>
         )}
       </section>

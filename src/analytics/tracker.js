@@ -58,8 +58,7 @@ export function parseUA(ua) {
 const NO_GEO = { country: null, country_code: null, region: null, city: null, timezone: null, isp: null }
 
 // Country/city lookup, one network call per session (cached in
-// sessionStorage, including failures). The visitor's IP is used by
-// the lookup service but never stored in the database.
+// sessionStorage, including failures). Supabase captures the IP separately.
 async function getGeo() {
   try {
     const cached = sessionStorage.getItem('va_geo')

@@ -211,6 +211,10 @@
 .va-td { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .va-td-time { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .va-td-visitor { color: var(--text); }
+.va-visitor-ip {
+  display: block; margin-top: 4px; white-space: normal; overflow-wrap: anywhere;
+  font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
+}
 .va-flag { margin-right: 7px; }
 .va-td-page { font-family: var(--mono); font-size: 0.8rem; color: var(--acc); }
 .va-td-ref, .va-td-client { color: var(--muted); font-size: 0.8rem; }
