@@ -428,10 +428,6 @@ export const projects = [
         contain: true,
       },
     ],
-    mediaSource: {
-      label: 'Original footage on Mixtsuregdev',
-      url: 'https://inorychanqq.wixsite.com/mixtsuregdev/portfolio-collections/my-portfolio/my-project',
-    },
     study: {
       overview:
         'We built Send That Package in Unreal Engine 5.7 for Senior Studio at SCAD Atlanta. I worked on core gameplay mechanics and focused on moving the game from local co-op to multiplayer over LAN.',
