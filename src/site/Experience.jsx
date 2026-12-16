@@ -3,6 +3,7 @@ import { youtubeWatchUrl } from './asset.js'
 import { asset } from './asset.js'
 import { profile, academicHonors } from '../data/content.js'
 import './experience.css'
+import Certifications from './Certifications.jsx'
 import { Link } from 'react-router-dom'
 
 const GROUPS = [
@@ -67,6 +68,7 @@ export default function Experience() {
         <header><span className="kicker">Academic recognition</span><h2 id="academic-honors-title">In the classroom.<br />On the course.</h2><p>Student-athlete, SCAD cross country & track.</p></header>
         <div className="career-honors-list">{academicHonors.map((honor) => <article key={honor.title}><span className="career-honor-season">{honor.season}</span><h3>{honor.title}</h3><p>{honor.sport}</p></article>)}</div>
       </section>
+      <Certifications />
       {GROUPS.map((group, index) => (
         <section className="career-group" id={'career-' + group.id} key={group.id} aria-labelledby={'career-title-' + group.id}>
           <header className="career-group-head">

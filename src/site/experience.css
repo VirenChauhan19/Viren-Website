@@ -1,6 +1,8 @@
 .career{--career-accent:#b9d9e8}
 .career-honors{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;padding:32px;margin-bottom:64px;border:1px solid #b9a06a40;border-radius:12px;background:linear-gradient(120deg,#b9a06a0b,transparent)}
 .career-honors h2{font:500 clamp(22px,3vw,30px)/1.25 var(--display);letter-spacing:-.035em;margin:16px 0}.career-honors p{font-size:12px;color:var(--muted);line-height:1.8}.career-honors-list{display:grid;gap:24px}.career-honors-list article+article{border-top:1px solid #b9a06a25;padding-top:24px}.career-honor-season{font:10px var(--mono);color:#cfb785;text-transform:uppercase;letter-spacing:.08em}.career-honors h3{font:500 clamp(17px,2vw,22px)/1.4 var(--display);margin:10px 0 6px;letter-spacing:-.025em}
+.certifications code{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:11px/1.6 var(--mono);user-select:all}
+.portrait-about .certifications{margin:clamp(40px,6vw,72px) 0 0}
 @media(max-width:650px){.career-honors{grid-template-columns:1fr;gap:28px;padding:24px;margin-bottom:48px}}
 .career .career-intro{max-width:none;margin-bottom:88px}
 .career-intro-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:28px;border-bottom:1px solid var(--line2)}

@@ -2,6 +2,7 @@
 import { profile, education, academicHonors } from '../data/content.js'
 import { asset } from './asset.js'
 import './about.css'
+import Certifications from './Certifications.jsx'
 
 export default function About() {
   const school = education[0]
@@ -19,5 +20,6 @@ export default function About() {
     </div>
     <div className="portrait-endurance reveal"><div><span className="kicker">02 / Beyond the keyboard</span><h2>The long run<br /><span>shapes the work.</span></h2></div><div><p>I grew up around La Ultra: The High in the Indian Himalayas, moving from core crew to directing the 55 km category. Working in that environment taught me to prepare carefully, communicate clearly, and follow through when conditions get difficult.</p><p>Today, I train and compete in cross country and track at SCAD alongside a full course load. That rhythm of showing up, making progress, and staying patient carries into the way I build.</p><Link className="portrait-text-link" to="/experience">The experiences behind the work ↗</Link></div></div>
     <div className="portrait-education reveal"><div><span className="kicker">Learning & competing</span><h2>{school.school}</h2><p>{school.degree}<br />{school.minor}</p><small>Expected graduation / {school.grad}</small></div><div className="portrait-honors"><span className="kicker">Academic recognition</span>{academicHonors.map(h => <div key={h.title}><h3>{h.title}</h3><p>{h.sport} · {h.season}</p></div>)}</div></div>
+    <Certifications />
   </section>
 }

@@ -34,6 +34,19 @@ export const profile = {
   photo: 'headshot.jpeg',
 }
 
+export const certifications = [
+  {
+    title: 'AI Fluency: Framework and foundations',
+    issued: 'December 2026',
+    id: '3421398b1aa094acdf0b594bcdc8457a',
+  },
+  {
+    title: 'Claude 101',
+    issued: 'December 2026',
+    id: '1b8fc7bcf4bc7a86d6613ea38ad4279b',
+  },
+]
+
 export const academicHonors = [
   { title: 'NAIA Scholar-Athlete', sport: "Men’s Track & Field", season: 'Spring 2026' },
   { title: 'Academic All-Sun Conference', sport: "Men’s Cross Country", season: 'Fall 2026' },
