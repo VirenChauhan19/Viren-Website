@@ -40,7 +40,7 @@ export function ProjectCard({ p }) {
   const hasPreview = p.slug === 'atlanta-united' || p.demo || p.media?.length || (p.live && p.embed !== false)
 
   return (
-    <article className={`project-card${p.award ? ' project-spotlight' : ''}`}>
+    <article className={`project-card${p.award ? ' project-spotlight' : ''}`} data-project={p.slug}>
       {Boolean(hasPreview) && <div className="project-preview"><ProjectPreview p={p} /></div>}
 
       <div className="proj-body">

@@ -59,6 +59,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 28px);
 }
+
+/* Keep the two environment projects together on the final row. */
+.project-grid > [data-project='medieval-environment']:nth-last-child(2) {
+  grid-column-start: 1;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
